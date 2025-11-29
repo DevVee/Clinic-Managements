@@ -1,0 +1,274 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SSCMS Design System - Medical/Healthcare Theme */
+
+@layer base {
+  :root {
+    /* Primary Medical Blue Palette */
+    --primary: 201 85% 39%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary Blue */
+    --secondary: 213 77% 54%;
+    --secondary-foreground: 0 0% 100%;
+    
+    /* Background & Surfaces */
+    --background: 210 40% 98%;
+    --foreground: 222 47% 17%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 17%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 17%;
+    
+    /* Muted & Accent */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    
+    --accent: 144 100% 39%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Warning/Alert */
+    --warning: 32 100% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Borders & Inputs */
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 201 85% 39%;
+    
+    --radius: 0.75rem;
+    
+    /* Custom Medical Theme Colors */
+    --medical-blue: 201 85% 39%;
+    --medical-light: 201 85% 95%;
+    --trust-green: 144 100% 39%;
+    --soft-gray: 210 40% 98%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(201 85% 39%) 0%, hsl(213 77% 54%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(201 85% 35%) 0%, hsl(213 77% 45%) 50%, hsl(201 85% 39%) 100%);
+    --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 40% 99%) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(201 85% 39% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(201 85% 39% / 0.1), 0 2px 4px -2px hsl(201 85% 39% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(201 85% 39% / 0.1), 0 4px 6px -4px hsl(201 85% 39% / 0.1);
+    --shadow-xl: 0 20px 25px -5px hsl(201 85% 39% / 0.1), 0 8px 10px -6px hsl(201 85% 39% / 0.1);
+    --shadow-glow: 0 0 40px hsl(201 85% 39% / 0.3);
+    
+    /* Sidebar (keeping for compatibility) */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 201 85% 39%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 222 47% 17%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 201 85% 39%;
+  }
+
+  .dark {
+    --background: 222 47% 8%;
+    --foreground: 210 40% 98%;
+    
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+    
+    --primary: 201 85% 50%;
+    --primary-foreground: 222 47% 11%;
+    
+    --secondary: 213 77% 40%;
+    --secondary-foreground: 210 40% 98%;
+    
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    
+    --accent: 144 100% 35%;
+    --accent-foreground: 210 40% 98%;
+    
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 201 85% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-poppins font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-xl border border-white/20 shadow-lg;
+  }
+  
+  .glass-card-dark {
+    @apply bg-white/10 backdrop-blur-xl border border-white/10;
+  }
+  
+  /* Medical Feature Card */
+  .feature-card {
+    @apply bg-card rounded-xl p-6 shadow-md transition-all duration-300 hover:shadow-xl hover:-translate-y-1 border border-border/50;
+  }
+  
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+  
+  /* Hero Button Styles */
+  .btn-hero-primary {
+    @apply bg-white text-primary font-semibold px-8 py-4 rounded-full shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105;
+  }
+  
+  .btn-hero-secondary {
+    @apply bg-white/10 backdrop-blur-sm text-white font-semibold px-8 py-4 rounded-full border border-white/30 transition-all duration-300 hover:bg-white/20 hover:scale-105;
+  }
+  
+  /* Section Styles */
+  .section-padding {
+    @apply py-20 md:py-28 px-4 md:px-8;
+  }
+  
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+  
+  /* Stats Card */
+  .stat-card {
+    @apply text-center p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20;
+  }
+  
+  /* Timeline */
+  .timeline-dot {
+    @apply w-4 h-4 rounded-full bg-primary absolute left-1/2 -translate-x-1/2;
+  }
+  
+  /* Scroll animations */
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 4s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  /* Custom scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Text shadow for hero */
+  .text-shadow {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+  
+  .text-shadow-lg {
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Keyframes */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
